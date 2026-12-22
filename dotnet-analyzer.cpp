@@ -522,9 +522,24 @@ int main(int argc, char** argv)
 				blobs_stream.push_back(blob_obj);
 			}
 			streams_obj["#Blob"] = blobs_stream;
-			output_json["analysis"]["streams"] = streams_obj;
 		}
-// FIXME: Dump other streams as well; and stream sizes?
+
+		// Track the number of streams in total.
+		streams_obj["number_of_streams"] = result->dotnet_streams.size();
+
+		// Dump general metadata of all blobs.
+		if (result->dotnet_streams.size() > 0)
+		{
+			std::map<std::string, uint32_t> streams_map;
+			for (auto k_v : result->dotnet_streams)
+			{
+				streams_map[k_v.first] = k_v.second.size();
+			}
+			streams_obj["stream_sizes"] = streams_map;
+		}
+
+		// Track streams in the final output.
+		output_json["analysis"]["streams"] = streams_obj;
 	}
 
 	// Metadata token information and disassembly have some overlap and nest deeply inside the objects.
