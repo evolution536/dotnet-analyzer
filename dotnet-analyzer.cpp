@@ -527,50 +527,14 @@ int main(int argc, char** argv)
 // FIXME: Dump other streams as well; and stream sizes?
 	}
 
-	if (dump_metadata_tokens)
+	// Metadata token information and disassembly have some overlap and nest deeply inside the objects.
+	if (dump_metadata_tokens || dump_disassembly)
 	{
 		// Output JSON with relevant information.
 		nlohmann::json metadata_tokens_json;
 
-		// Dump the TypeRef tokens and their full name when resolved.
-		nlohmann::json typerefs_json;
-		for (uint32_t i = 0; i < result->typerefs.size(); ++i)
-		{
-			// Construct full name of token after it has been resolved.
-			std::string full_name;
-			if (!result->typerefs[i].namespace_name.empty())
-			{
-				full_name = result->typerefs[i].namespace_name + ".";
-			}
-			full_name += result->typerefs[i].type_name;
-
-			// Create output object.
-			nlohmann::json typerefs_obj;
-			typerefs_obj["token"] = get_metadata_token_string((METADATA_TABLE_TYPE_REF << 24) | (i + 1));
-			typerefs_obj["full_name"] = full_name;
-			typerefs_json.push_back(typerefs_obj);
-		}
-		metadata_tokens_json["TypeRefs"] = typerefs_json;
-
-		// Dump the TypeDef tokens and their full name when resolved.
-		nlohmann::json typedefs_json;
-		for (uint32_t i = 0; i < result->typedefs.size(); ++i)
-		{
-			std::string full_name;
-			if (!result->typedefs[i].namespace_name.empty())
-			{
-				full_name = result->typedefs[i].namespace_name + ".";
-			}
-			full_name += result->typedefs[i].type_name;
-
-			// Create output object.
-			nlohmann::json typedefs_obj;
-			typedefs_obj["token"] = get_metadata_token_string((METADATA_TABLE_TYPE_DEF << 24) | (i + 1));
-			typedefs_obj["full_name"] = full_name;
-			typedefs_json.push_back(typedefs_obj);
-		}
-		metadata_tokens_json["TypeDefs"] = typedefs_json;
-
+		// Start with the disassembly. This is a nested object inside a method, which is referred
+		// to using metadata tokens. Disassembly only dumped when requested, separately from tokens.
 		nlohmann::json methods_json;
 		for (uint32_t i = 0; i < result->methods.size(); ++i)
 		{
@@ -601,6 +565,49 @@ int main(int argc, char** argv)
 			methods_json.push_back(methods_obj);
 		}
 		metadata_tokens_json["Methods"] = methods_json;
+
+		// The remainder of metadata storage objects only dumped if metadata tokens are requested.
+		if (dump_metadata_tokens)
+		{
+			// Dump the TypeRef tokens and their full name when resolved.
+			nlohmann::json typerefs_json;
+			for (uint32_t i = 0; i < result->typerefs.size(); ++i)
+			{
+				// Construct full name of token after it has been resolved.
+				std::string full_name;
+				if (!result->typerefs[i].namespace_name.empty())
+				{
+					full_name = result->typerefs[i].namespace_name + ".";
+				}
+				full_name += result->typerefs[i].type_name;
+
+				// Create output object.
+				nlohmann::json typerefs_obj;
+				typerefs_obj["token"] = get_metadata_token_string((METADATA_TABLE_TYPE_REF << 24) | (i + 1));
+				typerefs_obj["full_name"] = full_name;
+				typerefs_json.push_back(typerefs_obj);
+			}
+			metadata_tokens_json["TypeRefs"] = typerefs_json;
+
+			// Dump the TypeDef tokens and their full name when resolved.
+			nlohmann::json typedefs_json;
+			for (uint32_t i = 0; i < result->typedefs.size(); ++i)
+			{
+				std::string full_name;
+				if (!result->typedefs[i].namespace_name.empty())
+				{
+					full_name = result->typedefs[i].namespace_name + ".";
+				}
+				full_name += result->typedefs[i].type_name;
+
+				// Create output object.
+				nlohmann::json typedefs_obj;
+				typedefs_obj["token"] = get_metadata_token_string((METADATA_TABLE_TYPE_DEF << 24) | (i + 1));
+				typedefs_obj["full_name"] = full_name;
+				typedefs_json.push_back(typedefs_obj);
+			}
+			metadata_tokens_json["TypeDefs"] = typedefs_json;
+		}
 
 		// Track metadata information in the output.
 		output_json["analysis"]["metadata"] = metadata_tokens_json;
