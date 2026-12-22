@@ -453,6 +453,10 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 			insn_length = 2;
 			strcpy(mnemonics, "volatile.");
 			break;
+		case OPCODE_REFANYTYPE:
+			insn_length = 2;
+			strcpy(mnemonics, "refanytype");
+			break;
 		}
 
 		insn.num_opcode_bytes = 2;
@@ -909,7 +913,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_LDARG_S:
 			if (remaining < 2) return 0;
 			insn_length = 2;
-			strcpy(mnemonics, "ladarg.s");
+			strcpy(mnemonics, "ldarg.s");
 			insn.operand = buffer[1];
 			insn.operand_length = sizeof(uint8_t);
 			break;
@@ -917,6 +921,20 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 			if (remaining < 2) return 0;
 			insn_length = 2;
 			strcpy(mnemonics, "starg.s");
+			insn.operand = buffer[1];
+			insn.operand_length = sizeof(uint8_t);
+			break;
+		case INSN_LDARGA_S:
+			if (remaining < 2) return 0;
+			insn_length = 2;
+			strcpy(mnemonics, "ldarga.s");
+			insn.operand = buffer[1];
+			insn.operand_length = sizeof(uint8_t);
+			break;
+		case INSN_LDLOCA_S:
+			if (remaining < 2) return 0;
+			insn_length = 2;
+			strcpy(mnemonics, "ldloca.s");
 			insn.operand = buffer[1];
 			insn.operand_length = sizeof(uint8_t);
 			break;
