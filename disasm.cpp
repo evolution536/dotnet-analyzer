@@ -133,6 +133,9 @@ static uint32_t disasm_token_single_instruction(const uint8_t opcode, const uint
 	case INSN_LDFLD:
 		strcpy(mnemonics, "ldfld");
 		break;
+	case INSN_LDFLD_A:
+		strcpy(mnemonics, "ldflda");
+		break;
 	case INSN_CALL:
 		strcpy(mnemonics, "call");
 		break;
@@ -201,6 +204,12 @@ static uint32_t disasm_token_single_instruction(const uint8_t opcode, const uint
 		break;
 	case INSN_JMP:
 		strcpy(mnemonics, "jmp");
+		break;
+	case INSN_MKREFANY:
+		strcpy(mnemonics, "mkrefany");
+		break;
+	case INSN_REFANYVAL:
+		strcpy(mnemonics, "refanyval");
 		break;
 	}
 
@@ -825,6 +834,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_STELEM:
 		case INSN_MKREFANY:
 		case INSN_LDFLD:
+		case INSN_LDFLD_A:
 		case INSN_JMP:
 			insn_length = disasm_token_single_instruction(next, buffer, remaining, insn, mnemonics);
 			break;
@@ -883,6 +893,50 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_LDARG_3:
 			insn_length = 1;
 			strcpy(mnemonics, "ldarg.3");
+			break;
+		case INSN_LDELEM_I1:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.i1");
+			break;
+		case INSN_LDELEM_I2:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.i2");
+			break;
+		case INSN_LDELEM_I4:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.i4");
+			break;
+		case INSN_LDELEM_I8_U8:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.i8");
+			break;
+		case INSN_LDELEM_U1:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.u1");
+			break;
+		case INSN_LDELEM_U2:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.u2");
+			break;
+		case INSN_LDELEM_U4:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.u4");
+			break;
+		case INSN_LDELEM_R4:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.r4");
+			break;
+		case INSN_LDELEM_R8:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.r8");
+			break;
+		case INSN_LDELEM_I:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.i");
+			break;
+		case INSN_LDELEM_REF:
+			insn_length = 1;
+			strcpy(mnemonics, "ldelem.ref");
 			break;
 		case INSN_STIND_I1:
 		case INSN_STIND_I2:
@@ -984,6 +1038,18 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 			break;
 		case INSN_LDIND_REF:
 			strcpy(mnemonics, "ldind.ref");
+			insn_length = 1;
+			break;
+		case INSN_CKFINITE:
+			strcpy(mnemonics, "ckfinite");
+			insn_length = 1;
+			break;
+		case INSN_ADD_OVF:
+			strcpy(mnemonics, "add.ovf");
+			insn_length = 1;
+			break;
+		case INSN_ADD_OVF_UN:
+			strcpy(mnemonics, "add.ovf.un");
 			insn_length = 1;
 			break;
 		default: return 0;

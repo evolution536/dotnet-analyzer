@@ -154,7 +154,7 @@
 #define INSN_LDELEM_U2		0x93
 #define INSN_LDELEM_I4		0x94
 #define INSN_LDELEM_U4		0x95
-#define INSN_LDELEM_I8		0x96
+#define INSN_LDELEM_I8_U8	0x96
 #define INSN_LDELEM_I		0x97
 #define INSN_LDELEM_R4		0x98
 #define INSN_LDELEM_R8		0x99
