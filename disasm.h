@@ -245,6 +245,7 @@ enum class instruction_category
 	compare,
 	arithmetic,
 	misc,
+	exception,
 };
 
 // Instruction storage object.

@@ -431,7 +431,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case OPCODE_RETHROW:
 			insn_length = 2;
 			strcpy(mnemonics, "rethrow");
-			insn.category = instruction_category::misc;
+			insn.category = instruction_category::exception;
 			break;
 		case OPCODE_CPBLK:
 			insn_length = 2;
@@ -456,7 +456,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case OPCODE_ENDFILTER:
 			insn_length = 2;
 			strcpy(mnemonics, "endfilter");
-			insn.category = instruction_category::misc;
+			insn.category = instruction_category::exception;
 			break;
 		case OPCODE_INITBLK:
 			insn_length = 2;
@@ -679,6 +679,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 			insn.operand = *(uint32_t*)(buffer + 1);
 			insn.operand_length = sizeof(uint32_t);
 			insn.category = instruction_category::load;
+			insn_length = 5;
 			break;
 		case INSN_LDC_R4:
 			if (remaining < 5) return 0;
@@ -686,6 +687,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 			insn.operand = *(uint32_t*)(buffer + 1);
 			insn.operand_length = sizeof(uint32_t);
 			insn.category = instruction_category::load;
+			insn_length = 5;
 			break;
 		case INSN_LDC_I8:
 		case INSN_LDC_R8:
@@ -810,7 +812,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_BREAK:
 			insn_length = 1;
 			strcpy(mnemonics, "break");
-			insn.category = instruction_category::branch;
+			insn.category = instruction_category::misc;
 			break;
 		case INSN_NOT:
 			insn_length = 1;
@@ -935,6 +937,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_SUB_OVF_UN:
 			insn_length = 1;
 			strcpy(mnemonics, "sub.ovf.un");
+			insn.category = instruction_category::arithmetic;
 			break;
 		case INSN_SWITCH:
 			insn_length = disasm_switch_instruction(buffer, remaining, insn, mnemonics);
@@ -1021,7 +1024,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_THROW:
 			insn_length = 1;
 			strcpy(mnemonics, "throw");
-			insn.category = instruction_category::misc;
+			insn.category = instruction_category::exception;
 			break;
 		case INSN_LDARG_0:
 			insn_length = 1;
@@ -1164,7 +1167,7 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_ENDFINALLY:
 			strcpy(mnemonics, "endfinally");
 			insn_length = 1;
-			insn.category = instruction_category::misc;
+			insn.category = instruction_category::exception;
 			break;
 		case INSN_LDIND_I1:
 			strcpy(mnemonics, "ldind.i1");
