@@ -113,6 +113,12 @@ static uint32_t disasm_token_dual_instruction(const uint8_t opcode, const uint8_
 	case OPCODE_LDVIRTFTN:
 		strcpy(mnemonics, "ldvirtftn");
 		break;
+	case OPCODE_INITOBJ:
+		strcpy(mnemonics, "initobj");
+		break;
+	case OPCODE_CONSTRAINED_:
+		strcpy(mnemonics, "constrained.");
+		break;
 	}
 
 	// Set instruction properties.
@@ -433,6 +439,8 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case OPCODE_LDFTN:
 		case OPCODE_LDVIRTFTN:
 		case OPCODE_SIZEOF:
+		case OPCODE_INITOBJ:
+		case OPCODE_CONSTRAINED_:
 			insn_length = disasm_token_dual_instruction(second_byte, buffer, remaining, insn, mnemonics);
 			break;
 		case OPCODE_LDARG:
@@ -465,6 +473,21 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case OPCODE_REFANYTYPE:
 			insn_length = 2;
 			strcpy(mnemonics, "refanytype");
+			break;
+		case OPCODE_TAIL_:
+			insn_length = 2;
+			strcpy(mnemonics, "tail.");
+			break;
+		case OPCODE_NO_:
+			if (remaining < 3) return 0;
+			insn_length = 3;
+			strcpy(mnemonics, "no.");
+			insn.operand = buffer[2];
+			insn.operand_length = sizeof(uint8_t);
+			break;
+		case OPCODE_READONLY_:
+			insn_length = 2;
+			strcpy(mnemonics, "readonly.");
 			break;
 		}
 
