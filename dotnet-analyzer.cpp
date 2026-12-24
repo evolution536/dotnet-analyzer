@@ -104,7 +104,7 @@ bool dotnet_analyzer::run()
 	}
 
 	// First sanity check the e_lfanew offset. It must fall inside the bounds of the buffer.
-	if (dos_header->e_lfanew > this->buffer_len)
+	if (dos_header->e_lfanew > this->buffer_len - sizeof(IMAGE_NT_HEADERS64))
 	{
 		this->last_error_code = error_codes::invalid_dos_signature;
 		return false;

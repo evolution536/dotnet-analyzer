@@ -49,8 +49,8 @@ static uint32_t disasm_switch_instruction(const uint8_t* buffer, const int32_t r
 	// Get number of jump table entries and test the available memory. Since we are casting and calculating signed integers,
 	// make sure we don't hit an integer overflow or underflow.
 	const uint32_t num_entries = *((uint32_t*)&buffer[1]);
-	if (num_entries > 0x1FFFFFFF) return 0;
-	if (remaining < (int32_t)(5 + num_entries * sizeof(int32_t))) return 0;
+	if (num_entries >= 0x1FFFFFFF) return 0;
+	if (remaining - 5 < (int32_t)(num_entries * sizeof(int32_t))) return 0;
 
 	// For now, we will just set the mnemonics and return the instruction properties required for length disassembly.
 	strcpy(mnemonics, "switch");
@@ -800,6 +800,10 @@ uint32_t disasm(const uint8_t* buffer, const int32_t remaining, instruction& ins
 		case INSN_ADD:
 			insn_length = 1;
 			strcpy(mnemonics, "add");
+			break;
+		case INSN_AND:
+			insn_length = 1;
+			strcpy(mnemonics, "and");
 			break;
 		case INSN_DIV:
 			insn_length = 1;

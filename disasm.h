@@ -277,7 +277,9 @@ struct instruction
 	{
 		std::stringstream ss;
 		ss << this->mnemonics;
-		if (this->operand && this->operand_length > 0)
+
+		// We also want zero operands to be shown so we only check if the operand length is greater than zero.
+		if (this->operand_length > 0)
 		{
 			ss << " 0x" << std::hex << std::setfill('0') << std::setw((std::streamsize)this->operand_length << 1) << this->operand;
 		}
