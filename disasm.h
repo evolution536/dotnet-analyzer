@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <cstdint>
@@ -232,6 +233,20 @@
 #define OPCODE_REFANYTYPE	0x1D
 #define OPCODE_READONLY_	0x1E
 
+// Specifies the category of instructions one belongs to.
+enum class instruction_category
+{
+	uncategorized,
+	branch,
+	prefix,
+	store,
+	load,
+	data_conversion,
+	compare,
+	arithmetic,
+	misc,
+};
+
 // Instruction storage object.
 struct instruction
 {
@@ -249,6 +264,9 @@ struct instruction
 
 	// Length of operand value, in bytes.
 	uint32_t operand_length;
+
+	// Specifies the category to which this instruction belongs.
+	instruction_category category;
 
 	// Indicates whether the operand is a metadata token or not.
 	bool has_metadata_token;
@@ -269,6 +287,7 @@ struct instruction
 		this->operand_length = 0;
 		this->insn_length = 0;
 		this->has_metadata_token = false;
+		this->category = instruction_category::uncategorized;
 		memset(this->mnemonics, 0, sizeof(this->mnemonics));
 	};
 
