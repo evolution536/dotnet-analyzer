@@ -12,7 +12,7 @@ AC_PROG_CXX
 AC_PROG_CC
 AC_C_CONST
 AC_LANG([C++])
-CXXFLAGS='-Wall -std=c++11 -O3'
+CXXFLAGS='-Wall -std=c++17 -O3'
 
 # Checks for libraries.
 

@@ -103,6 +103,13 @@ bool dotnet_analyzer::run()
 		return false;
 	}
 
+	// First sanity check the e_lfanew offset. It must fall inside the bounds of the buffer.
+	if (dos_header->e_lfanew > this->buffer_len)
+	{
+		this->last_error_code = error_codes::invalid_dos_signature;
+		return false;
+	}
+
 	// Check the PE signature too.
 	const uint32_t pe_signature = *(uint32_t*)(this->buffer + dos_header->e_lfanew);
 	if (pe_signature != 0x4550)
