@@ -863,7 +863,8 @@ bool metadata_parser::parse(analysis_result* const result)
 		uint32_t bytes_processed;
 		if (!this->parse_table(table.first, table.second, rows_offset, remaining, &bytes_processed, result))
 		{
-			// Unknown table ID encountered or ran out of memory in input buffer.
+			// Unknown table ID encountered or ran out of memory in input buffer. The last error code is
+			// set by the table parser function so we don't need to do that here.
 			return false;
 		}
 

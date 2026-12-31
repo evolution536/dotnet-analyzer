@@ -433,7 +433,7 @@ int main(int argc, char** argv)
 	metadata_parser parser(&tilde_stream[0], (uint32_t)tilde_stream.size());
 	if (!parser.parse(result))
 	{
-		auto err = analyzer.get_last_error();
+		auto err = parser.get_last_error();
 		output_json["status"] = "error";
 		output_json["message"] = get_error_code_message(err);
 		output_json["error_code"] = err;
